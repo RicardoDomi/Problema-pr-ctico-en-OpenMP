@@ -1,0 +1,4 @@
+percentiles_mpi
+*.dSYM/
+logs/
+10_millones_numeros.txt
