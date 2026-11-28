@@ -107,7 +107,7 @@ int contarDatos(const std::string& ruta) {
 }
 
 double percentil(const int* datos, int n, int k) {
-    // Misma formula N+1 de Secuencial, OpenMP y CUDA del proyecto.
+   
     const double posicion = k * (n + 1.0) / 100.0;
     if (posicion <= 1) return datos[0];
     if (posicion >= n) return datos[n-1];
@@ -132,7 +132,6 @@ int main(int argc, char** argv) {
             std::string(o.pruebaLocal ? "PRUEBA LOCAL, NO EVIDENCIA DE RED" : "MODO TRES COMPUTADORAS"));
         log.escribir("Integrantes: Castolo Gonzales Jorge Natanael | Dominguez Alcala Ricardo | Silva Montes Diego Eduardo");
 
-        // Detectar varias instancias en el mismo equipo en la ejecucion final.
         Arreglo<char> nombres(static_cast<std::size_t>(procesos)*MPI_MAX_PROCESSOR_NAME);
         std::fill(nombre.datos()+longitud, nombre.datos()+MPI_MAX_PROCESSOR_NAME, '\0');
         MPI_Allgather(nombre.datos(), MPI_MAX_PROCESSOR_NAME, MPI_CHAR,
@@ -202,7 +201,7 @@ int main(int argc, char** argv) {
                     if (rank == 0) log.escribir("El arreglo ya esta ordenado");
                     continue;
                 }
-                // Fuera del cronometro: lectura, reservas, logs y validacion.
+               
                 MPI_Barrier(MPI_COMM_WORLD);
                 const double inicio = MPI_Wtime();
                 std::fill(frecuencias.datos(), frecuencias.datos()+RANGO, 0);
@@ -295,7 +294,7 @@ int main(int argc, char** argv) {
         MPI_Abort(MPI_COMM_WORLD, 1);
         return 1;
     }
-    // Destructores del programa finalizados antes de cerrar MPI.
+
     MPI_Finalize();
     return 0;
 }
